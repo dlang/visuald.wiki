@@ -1,1 +1,0 @@
-Please check the wiki at http://www.dsource.org/projects/visuald
