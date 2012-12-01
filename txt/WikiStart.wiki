@@ -1,0 +1,170 @@
+{{{
+#!html
+<div id="navigation" width="180" style="float: left">
+<div id="logo" align="center">
+<a href="/projects/visuald">
+<img src="/projects/visuald/browser/wiki/vd_logo.png?format=raw">
+</a>
+</div>
+
+<div id="navbar">
+<table width="160" cellspacing="0" style="border: 1px solid #ccc; padding: 0.5em; margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<th bgcolor="#bbbbbb"><strong><center>Navigation</center></strong></th>
+<tr bgcolor="#F0F0F0"></tr>
+<tr><td><a href="/projects/visuald/wiki/VersionHistory" title="Latest changes">News</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Features" title="Visual D Features">Features</a></td></tr>
+<tr><td>Tour</td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/GlobalOptions" title="Global options">Global options</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectWizard" title="Project Wizard to create new projects">Project Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Editor" title="Language support in the editor">Editor</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Search" title="Search symbols and files">Search window</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/TokenReplace" title="Token Search and Replace">Token Replace</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectConfig" title="Setting up build settings">Project config</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Debugger" title="Debugger support">Debugging</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/CppConversion" title="C++ to D Conversion Wizard">C++ to D Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Profiling" title="Profiler window">Profiling</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/BrowseInfo" title="Browse information">Browse info</a></td></tr>
+<tr><td><a href="/projects/visuald/browser/downloads" title="All Visual D downloads">Downloads</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Installation" title="Installation">Installation</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/KnownIssues" title="Installation">Known issues</a></td></tr>
+<tr><td><a href="/forums/viewforum.php?f=265" title="Forum">Forum</a></td></tr>
+<tr><td><a href="/projects/visuald/report/1" title="Active Tickets">Active Tickets</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Build_from_source" title="Building from source">Building from source</a></td></tr>
+</tr>
+</table>
+</div>
+
+</div>
+
+<div id="content" style="margin-left: 15em">
+}}}
+
+{{{
+#!html
+<div style="float:right">
+<a href="/projects/visuald/browser/downloads/VisualD-v0.3.34.exe?format=raw" title="Download the latest Visual D installer">
+<img src="/projects/visuald/attachment/wiki/ScreenShots/download.png?format=raw">
+</a>
+</div>
+}}}
+
+= Welcome to Visual D =
+
+Visual D aims at providing seamless integration of the D programming language into Visual Studio.
+
+Visual D is a Visual Studio package providing both project management and language services. It works with Visual Studio 2005, 2008, 2010 and 2012 as well as the free Visual Studio Shells. See the [wiki:Installation] instructions, especially if not using a commercial edition of Visual Studio.
+
+{{{
+#!html
+<table style="border: 1px solid #ccc; float: right; padding: 0.2em; margin: 0 0 1em 1em">
+ <th colspan="2" bgcolor="#bbbbbb"><strong><center>Links</center></strong></th>
+ <tr bgcolor="#F0F0F0">
+  <td>
+   <table>
+    <tr><td><a href="http://www.digitalmars.com/d/2.0/index.html" title="Download the D compiler from this site">Digital Mars Official D Site</a></td></tr>
+    <tr><td><a href="http://www.galador.net/codeblog/post/2011/05/20/D-for-NET-programmer.aspx" title="Blog about getting started with Visual D">D for .NET programmer</a></td></tr>
+   </table>
+  </td>
+ </tr>
+ <th colspan="2" bgcolor="#bbbbbb"><strong><center>Project Information</center></strong></th>
+ <tr bgcolor="#F0F0F0">
+  <td>
+   <table>
+    <tr><td>Category</td><td>Development Tools</td></tr>
+    <tr><td>Status</td><td>Beta</td></tr>
+    <tr><td>OS</td><td>Windows XP,Vista,7</td></tr>
+    <tr><td>Language</td><td>D2</td></tr>
+    <tr><td>License</td><td><a href="http://svn.dsource.org/projects/visuald/trunk/LICENSE">Artistic License 2.0</td></tr>
+    <tr><td>SVN</td><td><a href="http://svn.dsource.org/projects/visuald">Repository</td></tr>
+   </table>
+  </td>
+ </tr>
+ <th colspan="2" bgcolor="#bbbbbb"><strong><center>Ticket summary</center></strong></th>
+ <tr bgcolor="#F0F0F0">
+  <td>
+   <div align="center" style="margin: -1em -1em -1em -1em">
+}}}
+[/projects/visuald/report/1 Open ] [[TicketQuery(status=reopened|new|assigned, count)]],
+[query:status=closed&order=priority Closed] [[TicketQuery(status=closed, count)]]
+{{{
+#!html
+   </div>
+  </td>
+ </tr>
+ <tr bgcolor="#F0F0F0">
+  <td>
+   <div align="center">
+   <a href="/projects/visuald/wiki/ReportingBugs" title="How to report bugs found in Visual D">Reporting Bugs</a>
+   </div>
+  </td>
+ </tr>
+ <th colspan="2" bgcolor="#bbbbbb"><strong><center>Visits since 31.12.2010</center></strong></th>
+ <tr bgcolor="#F0F0F0">
+  <td>
+    <div align="center">
+    <img src="http://www.syntrino.de/tinc?key=BQ1eNakC"> 
+    </div>
+  </td>
+ </tr>
+ <th colspan="2" bgcolor="#bbbbbb"><strong><center>Lost in Trac?</center></strong></th>
+ <tr bgcolor="#F0F0F0">
+  <td>
+   <a href="/projects/visuald/wiki/TracGuide" title="TracGuide">TracGuide</a>
+   <a href="/projects/visuald/wiki/TitleIndex" title="TitleIndex">TitleIndex</a>
+  </td>
+ </tr>
+</table>
+}}}
+
+== Features ==
+
+Use the navigation bar on the left to take a tour of Visual D including a lot of screen shots.
+
+ * Project management with all DMD options available through the UI
+ * Syntax highlighting with special version and token string support
+ * Import statement completion, simple word-completion
+ * Underlining of syntactical errors
+ * Goto definition
+ * Parameter info tooltips
+ * Code outlining
+ * Symbol/File search window
+ * Integration of [http://dsource.org/projects/cv2pdb cv2pdb] and [http://dsource.org/projects/mago_debugger Mago] for nice debugging experience
+ * Profiler browse window
+ * Support for Error List, Code Definition window, Object Browser and Class View
+ * C++ to D Conversion Wizard
+ * Code completion and tooltips from semantic analysis of source code
+ * Support for building with [https://bitbucket.org/goshawk/gdc/wiki/Home GDC] instead of DMD (including 64-bit code)
+ * Completely written in D
+
+[wiki:Features Read more...]
+
+== News ==
+
+Want to get notified of new releases? Please add yourself to get notified of announcements in the respective [http://www.dsource.org/forums/viewtopic.php?t=5300 forum topic].
+
+2012-10-12 Version 0.3.34
+
+  * linker error messages can now be decompressed and demangled (thanks to Benjamin Thaut for providing the code)
+  * optlink now called directly with file monitoring: this allows passing the library path directly and detecting library and source dependencies
+  * parser improvements
+  * completion box speed improvements
+  * fix installation for VS2012
+  * now runs on an almost precise garbage collector
+
+2012-06-19 Version 0.3.33
+
+  * debugger project settings now stored in solution options file, not in project file
+  * cv2pdb: new version 0.25 that supports VS2012
+  * cv2pdb: exposed command line options in the project options
+  * intellisense tool tip now shows enumerator value
+  * moved parser and semantic analysis into another process
+  * various improvements to parser and semantic analysis
+  * version highlighting now supports the "version(V):" syntax
+  * tweaked vsi2d to also convert the Windows 8 SDK and VS2012 SDK
+
+[wiki:VersionHistory Full version history and complete details...]
+
+== Download ==
+
+The latest installer can be downloaded [download:/downloads/VisualD-v0.3.34.exe here]. You can find older versions and some additional files in the [download:/downloads/ download directory].
+

@@ -1,0 +1,77 @@
+{{{
+#!html
+<div id="navigation" width="180" style="float: left">
+<div id="logo" align="center">
+<a href="/projects/visuald">
+<img src="/projects/visuald/browser/wiki/vd_logo.png?format=raw">
+</a>
+</div>
+
+<div id="navbar">
+<table width="160" cellspacing="0" style="border: 1px solid #ccc; padding: 0.5em; margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<th bgcolor="#bbbbbb"><strong><center>Navigation</center></strong></th>
+<tr bgcolor="#F0F0F0"></tr>
+<tr><td><a href="/projects/visuald/wiki/VersionHistory" title="Latest changes">News</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Features" title="Visual D Features">Features</a></td></tr>
+<tr><td>Tour</td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/GlobalOptions" title="Global options">Global options</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectWizard" title="Project Wizard to create new projects">Project Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Editor" title="Language support in the editor">Editor</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Search" title="Search symbols and files">Search window</a></td></tr>
+<tr><td>&nbsp;&nbsp;<b><a href="/projects/visuald/wiki/Tour/TokenReplace" title="Token Search and Replace">Token Replace</a></b></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectConfig" title="Setting up build settings">Project config</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Debugger" title="Debugger support">Debugging</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/CppConversion" title="C++ to D Conversion Wizard">C++ to D Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Profiling" title="Profiler window">Profiling</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/BrowseInfo" title="Browse information">Browse info</a></td></tr>
+<tr><td><a href="/projects/visuald/browser/downloads" title="All Visual D downloads">Downloads</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Installation" title="Installation">Installation</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/KnownIssues" title="Installation">Known issues</a></td></tr>
+<tr><td><a href="/forums/viewforum.php?f=265" title="Forum">Forum</a></td></tr>
+<tr><td><a href="/projects/visuald/report/1" title="Active Tickets">Active Tickets</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Build_from_source" title="Building from source">Building from source</a></td></tr>
+</tr>
+</table>
+</div>
+
+</div>
+
+<div id="content" style="margin-left: 15em">
+}}}
+
+= Token Search and replace =
+
+As of version 0.3.22 Visual D features a search and replace dialog that can be used to do replacements based on the tokenizer used by Visual D for syntax highlighting. The dialog can be opened through the Visual D menu:
+
+ [[Image(source:wiki/tokenreplacemenu.png)]]
+
+A token consists of the actual lexical D element and any preceding white spaces including comments. The search and replacement texts are tokenized according to the D language, matching the result against the tokenized source text ignoring syntactically unimportant text like comments and line breaks. Brace matching is supported, allowing to match nested expressions nicely.
+
+Here is an example:
+
+ [[Image(source:wiki/tokenreplace.png)]]
+
+Executing 'Replace All' will exchange the arguments of all calls and declarations of function 'fun' in the current document, even if the arguments span multiple lines and include nested expressions.
+
+The search text allows some special $ tokens:
+
+ * $_numNAME        - any integer literal
+ * $_identNAME      - any identifier (no keywords)
+ * $_dotidentNAME   - any identifier.identifier pair
+ * $_exprNAME       - any sequence of brace matched tokens terminated by closing bracket or ";"
+ * $_notNAME        - any token not matching the following token 
+ * $_optNAME        - the following token or nothing
+ * $NAME            - any sequence of tokens greedily stopped by the following token
+ * token$NAME       - any token starting with "token"
+
+NAME can be any alpha numeric identifier.
+
+Special tokens in the replacement string:
+
+Any $-token used in the replacement string is replaced with the identically named capture from the matched search string. $* is relaced by the the whole matched string.
+
+
+{{{
+#!html
+</div>
+}}}

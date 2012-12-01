@@ -1,0 +1,98 @@
+{{{
+#!html
+<div id="navigation" width="180" style="float: left">
+<div id="logo" align="center">
+<a href="/projects/visuald">
+<img src="/projects/visuald/browser/wiki/vd_logo.png?format=raw">
+</a>
+</div>
+
+<div id="navbar">
+<table width="160" cellspacing="0" style="border: 1px solid #ccc; padding: 0.5em; margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<th bgcolor="#bbbbbb"><strong><center>Navigation</center></strong></th>
+<tr bgcolor="#F0F0F0"></tr>
+<tr><td><a href="/projects/visuald/wiki/VersionHistory" title="Latest changes">News</a></td></tr>
+<tr><td><strong><a href="/projects/visuald/wiki/Features" title="Visual D Features">Features</a></strong></td></tr>
+<tr><td>Tour</td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/GlobalOptions" title="Global options">Global options</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectWizard" title="Project Wizard to create new projects">Project Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Editor" title="Language support in the editor">Editor</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Search" title="Search symbols and files">Search window</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/TokenReplace" title="Token Search and Replace">Token Replace</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectConfig" title="Setting up build settings">Project config</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Debugger" title="Debugger support">Debugging</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/CppConversion" title="C++ to D Conversion Wizard">C++ to D Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Profiling" title="Profiler window">Profiling</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/BrowseInfo" title="Browse information">Browse info</a></td></tr>
+<tr><td><a href="/projects/visuald/browser/downloads" title="All Visual D downloads">Downloads</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Installation" title="Installation">Installation</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/KnownIssues" title="Installation">Known issues</a></td></tr>
+<tr><td><a href="/forums/viewforum.php?f=265" title="Forum">Forum</a></td></tr>
+<tr><td><a href="/projects/visuald/report/1" title="Active Tickets">Active Tickets</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Build_from_source" title="Building from source">Building from source</a></td></tr>
+</tr>
+</table>
+</div>
+
+</div>
+
+<div id="content" style="margin-left: 12.5em">
+}}}
+
+= Major Features =
+
+ * Project management
+  - all DMD command line options accessible
+  - support for resource compiler
+  - custom build commands
+  - pre/post custom build steps
+  - automatic dependency generation
+  - automatic link between dependent projects
+  - integrates cv2pdb and mago for seamless debugger integration
+  - new project templates
+
+ * Language Service
+  - syntax highlighting with special version/debug and token string support
+  - underlining of syntactical errors
+  - simple word-completion
+  - import statement completion
+  - goto definition (using JSON file from compilation)
+  - parameter info tooltips
+  - smart indentation
+  - comment/uncomment selection
+  - highlight/jump-to matching braces
+  - code snippets
+  - symbol/file search window
+  - display of scope at caret position
+  - code outlining
+  - paste visually from clipboard ring
+  - code definition window
+  - search and replace dialog based on D tokenizer
+  - browse information displayed in object browser and class view
+
+ * Other
+  - C++ to D conversion wizard
+  - Profiler window
+
+ * Supported Visual Studio versions
+  - VS.NET 2003 (some limitations apply)
+  - VS 2005
+  - VS 2008
+  - VS 2010
+
+ Unfortunately, Express versions of Visual Studio do not support this kind of extensions. But you can use the (integrated) Visual Studio Shell (download [http://www.microsoft.com/downloads/details.aspx?FamilyID=40646580-97FA-4698-B65F-620D4B4B1ED7&displaylang=en VS Shell 2008] or [http://www.microsoft.com/downloads/details.aspx?FamilyID=8e5aa7b6-8436-43f0-b778-00c3bca733d3&displaylang=en VS Shell 2010]), which is the Visual Studio IDE stripped of any language support. 
+
+ * sources include tools to
+  - convert some idl/h files of the Windows SDK to D
+  - convert all idl/h files from the Visual Studio Integration SDK to D
+  - convert C++ code to D (which was targeted at machine-translating
+    the DMD front end to D, but this was abandoned)
+  - convert Java code to D (which was targeted at machine-translating
+    parts of the Eclipse plugin Descent to D, but this was abandoned)
+  
+ * Completely written in D2
+
+{{{
+#!html
+</div>
+}}}

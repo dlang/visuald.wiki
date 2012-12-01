@@ -1,0 +1,73 @@
+{{{
+#!html
+<div id="navigation" width="180" style="float: left">
+<div id="logo" align="center">
+<a href="/projects/visuald">
+<img src="/projects/visuald/browser/wiki/vd_logo.png?format=raw">
+</a>
+</div>
+
+<div id="navbar">
+<table width="160" cellspacing="0" style="border: 1px solid #ccc; padding: 0.5em; margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<th bgcolor="#bbbbbb"><strong><center>Navigation</center></strong></th>
+<tr bgcolor="#F0F0F0"></tr>
+<tr><td><a href="/projects/visuald/wiki/VersionHistory" title="Latest changes">News</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Features" title="Visual D Features">Features</a></td></tr>
+<tr><td>Tour</td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/GlobalOptions" title="Global options">Global options</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectWizard" title="Project Wizard to create new projects">Project Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Editor" title="Language support in the editor">Editor</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Search" title="Search symbols and files">Search window</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/TokenReplace" title="Token Search and Replace">Token Replace</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectConfig" title="Setting up build settings">Project config</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Debugger" title="Debugger support">Debugging</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/CppConversion" title="C++ to D Conversion Wizard">C++ to D Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<b><a href="/projects/visuald/wiki/Tour/Profiling" title="Profiler window">Profiling</a></b></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/BrowseInfo" title="Browse information">Browse info</a></td></tr>
+<tr><td><a href="/projects/visuald/browser/downloads" title="All Visual D downloads">Downloads</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Installation" title="Installation">Installation</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/KnownIssues" title="Installation">Known issues</a></td></tr>
+<tr><td><a href="/forums/viewforum.php?f=265" title="Forum">Forum</a></td></tr>
+<tr><td><a href="/projects/visuald/report/1" title="Active Tickets">Active Tickets</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Build_from_source" title="Building from source">Building from source</a></td></tr>
+</tr>
+</table>
+</div>
+
+</div>
+
+<div id="content" style="margin-left: 15em">
+}}}
+
+= Profiling =
+
+DMD comes with an option to instrument an executable for profiling its execution. You can enable it on the project configuration page "Code Generation".
+
+[[Image(source:wiki/prop_codegen.png)]]
+
+Running the executable will create a file named trace.log in the current working directory. Opening the profiler window from the Visual D menu allows browsing the info in this file conveniently. You must specify the full path to the trace.log in the edit field at the top of the window.
+
+[[Image(source:wiki/profiler.png)]]
+
+The toolbar at the top is used to
+ - enable/disable alternate color display for the rows
+ - enable/disable automatic closing of the profiler window if you jump to a function by double-clicking its list entry
+ - enable/disable display of full type information of the functions
+ - enable/disable display of function fan in/out, i.e. which functions are called by the selected function and which functions are calling it
+ - guess the location of the trace.log file from the current startup project and its debugging settings
+ - remove the trace.log file from disk to start a new profiling session (without removing the file multiple runs of the executable accumulate statistics in the log file)
+ - refresh display from the trace.log file
+
+The times in the function list are displayed in microseconds.
+ - Tree time: time spent executing the function including functions called
+ - Func time: time spent executing the function excluding functions called
+ - Call time: Func time/Calls
+
+Double-clicking a line in the function list tries to jump to the corresponding source code line. This relies on appropriate information found in generated JSON files.
+
+Double clicking a line in the caller/callee lists selects the function in the function list, so you can navigate through the call tree.
+
+{{{
+#!html
+</div>
+}}}

@@ -1,0 +1,72 @@
+<html>
+<body>
+
+<div id="navigation" width="180" style="float: left">
+<div id="logo">
+<img src="dlogo.png" width="80%">
+</div>
+
+<div id="navbar">
+<table width="160" style="border: 1px solid #ccc; padding: 0.0em; margin: 0 0 0em 0em">
+<th bgcolor="#bbbbbb"><strong><center>Navigation</center></strong></th>
+<tr bgcolor="#F0F0F0">
+<td>
+ <ul type="none" style="margin-left: -3ex">
+  <li>Tour
+   <ul type="none" style="margin-left: -3ex">
+    <li><strong>
+        <a href="/projects/visuald/wiki/Tour/GlobalOptions" title="Global options">Global options</a></strong></li>
+    <li><a href="/projects/visuald/wiki/Tour/ProjectWizard" title="Project Wizard to create new projects">Project Wizard</a></li>
+    <li><a href="/projects/visuald/wiki/Tour/Editor" title="Language support in the editor">Editor</a></li>
+    <li><a href="/projects/visuald/wiki/Tour/Search" title="Search symbols and files">Search window</a></li>
+    <li><a href="/projects/visuald/wiki/Tour/ProjectConfig" title="Setting up build settings">Project config</a></li>
+    <li><a href="/projects/visuald/wiki/Tour/Debugger" title="Debugger support">Debugging</a></li>
+   </ul></li>
+  <li>Downloads</li>
+  <li>Installation</li>
+  <li>Forum</li>
+  <li>Tickets</li>
+  <li>Building from source</li>
+ </ul>
+</td>
+</tr>
+</table>
+</div>
+
+</div>
+
+<div id="content" style="margin-left: 12.5em">
+
+<h1>Global Options</h1>
+<p>
+When starting Visual Studio for the first time after installation of Visual D, you might want to check the global settings that can be reached from the Menu Tools -> Options -> Projects:
+</p>
+
+<div align="center">
+<img src="http://www.dsource.org/projects/visuald/attachment/wiki/ScreenShots/toolopt_project.png?format=raw">
+</div>
+
+<ul>
+<li>DMD Install path: The path to DMD you entered within the installer.</li>
+<li>Executable paths: Directories to be added to the PATH environment variable before executing build commands.</li>
+<li>Import paths: Directories to be added to the import paths specified in the project configuration and specified in the DMD configuration file (currently only used import statement completion and finding symbol definition).</li>
+<li>Library paths: Directories to be added to the LIB environment variable before executing build commands.</li>
+<li>JSON paths: Directories to search for *.json files to find symbol definitions.</li>
+<li>Resource includes: include paths to pass to the resource compiler when building resource files.</li>
+</ul>
+
+Available text replacements:
+<ul>
+<li>$(DMDINSTALLDIR): DMD Install path</li>
+<li>$(WINDOWSSDKDIR): Windows SDK Directory</li>
+<li>$(DEVENVDIR): Directory of Visual Studio executable devenv.exe</li>
+<li>$(VSINSTALLDIR): Root directory of Visual Studio installation</li>
+<li>$(VISUALDINSTALLDIR): Installation folder of Visual D</li>
+<li>any variable from the system environment enclose in $()</li>
+</ul>
+
+Please note that there is also a new entry "D" in the Text Editor branch. Not all of its settings are implemented yet.
+</div>
+
+</body>
+</html>

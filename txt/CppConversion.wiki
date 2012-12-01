@@ -1,0 +1,283 @@
+{{{
+#!html
+<div id="navigation" width="180" style="float: left">
+<div id="logo" align="center">
+<a href="/projects/visuald">
+<img src="/projects/visuald/browser/wiki/vd_logo.png?format=raw">
+</a>
+</div>
+
+<div id="navbar">
+<table width="160" cellspacing="0" style="border: 1px solid #ccc; padding: 0.5em; margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<th bgcolor="#bbbbbb"><strong><center>Navigation</center></strong></th>
+<tr bgcolor="#F0F0F0"></tr>
+<tr><td><a href="/projects/visuald/wiki/VersionHistory" title="Latest changes">News</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Features" title="Visual D Features">Features</a></td></tr>
+<tr><td>Tour</td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/GlobalOptions" title="Global options">Global options</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectWizard" title="Project Wizard to create new projects">Project Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Editor" title="Language support in the editor">Editor</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Search" title="Search symbols and files">Search window</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/TokenReplace" title="Token Search and Replace">Token Replace</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectConfig" title="Setting up build settings">Project config</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Debugger" title="Debugger support">Debugging</a></td></tr>
+<tr><td>&nbsp;&nbsp;<strong><a href="/projects/visuald/wiki/Tour/CppConversion" title="C++ to D Conversion Wizard">C++ to D Wizard</a></strong></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Profiling" title="Profiler window">Profiling</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/BrowseInfo" title="Browse information">Browse info</a></td></tr>
+<tr><td><a href="/projects/visuald/browser/downloads" title="All Visual D downloads">Downloads</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Installation" title="Installation">Installation</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/KnownIssues" title="Installation">Known issues</a></td></tr>
+<tr><td><a href="/forums/viewforum.php?f=265" title="Forum">Forum</a></td></tr>
+<tr><td><a href="/projects/visuald/report/1" title="Active Tickets">Active Tickets</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Build_from_source" title="Building from source">Building from source</a></td></tr>
+</tr>
+</table>
+</div>
+
+</div>
+
+<div id="content" style="margin-left: 15em">
+}}}
+
+= C++ Conversion Wizard =
+
+Visual D can help you converting your C++ code base to D. Even though it is capable of some quite extensive reorganization of the code, don't expect to get compilable and runnable code out of the box. Helping the converter with additional replacement rules and manual additional editing of the result might be necessary. 
+
+The conversion consists of a number of steps:
+  - convert text into a stream of tokens with preceding white space or comments
+  - convert/expand preprocessor directives, so that the text is no longer a mixture of two languages. Conditionals are replaced by constructs that should fit into a tree hierarchy similar to "static if" in D.
+  - apply user specified replacement rules (pre)
+  - parse the text with a (slightly sloppy) C++ parser into a syntax tree
+  - perform a number of transformations on the tree
+  - apply user specified replacement rules (post)
+  - write output including adding a prefix to D keywords that are not C++ keywords
+
+You can invoke the C++ conversion wizard from the Visual D menu.
+
+[[Image(source:wiki/cppwizard.png)]]
+
+Options:
+  - Convert: Input files/Current document/Current selection. When selecting "Input files", a whole source code base can be converted, writing files to the output directory. Otherwise, the text in the editor is replaced. If you have not changed the text and selection after the last conversion, redoing the conversion will use the initial code to better allow tweaking options.
+
+  - Input dir: base directory of input file specifications
+  - Files and directories: filename pattern to include into conversion, prefix with '+' to recurse into subdirectories, prefix with '-' to exclude files from the list of files specified so far.
+  - Source code header: header to write into output files. The identifier MODULENAME is replaced with the module name of the generated D file. If it is not specified in the header, a module statement will be prepended to it.
+  - Output dir: the directory where to write output files to.
+  - Write intermediate files: To debug problems during the conversion, intermediate files can be written to sub directories "pass1" (after the proprocessor handling) and "pass2" (after the code reorganization, but before the final replacements).
+
+  - Preprocessor expansions: only the preprocessor identifiers given here will be expanded. All other preprocessor directives are translated to corresponding D code. If no assignment is given, the first definition within the input source code is used. If preprocessor conditionals are expanded, only the active code path is written to the output file.
+  - Version conditionals: normally, preprocessor conditionals are translated to "static if" conditions, but if an identifier is specified here, version conditionals are used.
+  - Pre and post token replacements: some constructs are not parsable or don't convert well. With the token replacements you can inject some replacement rules into the conversion process. The replacement follows the [wiki:Tour/TokenReplace Token Search and Replace] functionality. The syntax of the rule is
+{{{
+[filename-pattern::] search-pattern => replacement
+}}}
+ If you want to span the rule across multiple lines, use the \ line splicing mechanism.
+  - Value/reference types: sometimes the parser or the converter stumbles across unknown identifiers that might be types. You can help it specifying them here. Value or reference semantics determine whether an indirection is removed from pointer declarations.
+  - Keyword prefix: identifiers that are keywords in D, but not in C++, are prefixed with the given text.
+  - Package prefix: module names are prefixed with the given package identifier
+  - Load/Save: save and restore the current dialog settings
+  - Convert: start the conversion
+
+When using the converter on the current selection (there is also a command VisualD.!ConvertSelection that you can assign to a keyboard shortcut) you should select complete declarations, e.g. variable or class declarations and functions. Otherwise the parser will stumble.
+
+This tool is the result of generalizing an attempt to convert the dmd front end code to D, so please don't be surprised to find some unexpected special casings from time to time. The result of that attempt was that the converted code was parsable, but did not pass all semantic stages.
+
+== Running from the console ==
+
+There is also a command line version of this wizard available in the downloads folder: [http://www.dsource.org/projects/visuald/browser/downloads/cpp2d.exe?format=raw cpp2d.exe]
+
+You can pass a config file to the converter that has been saved by the wizard dialog.
+{{{
+cpp2d -config myoptions.c2d [files-specs...]
+}}}
+If you pass files to the program, file specifications in the configuration file are ignored.
+
+See [http://www.dsource.org/projects/visuald/browser/trunk/c2d/dmd.c2d here] for an example of a configuration file to get started on converting the dmd front end.
+
+== Examples ==
+Here are some examples of what the converter can do for you:
+
+Move member and field implementation into class declaration.
+{{{
+#!html
+<table style="border: 1px solid #ccc;margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<tr bgcolor="#C0C0C0"><th>C++</th><th>D</th></tr>
+<tr><td bgcolor="#FFF0F0"><pre width="45%">
+class C {
+  // comments are usually kept
+  static int x;
+  DECL *foo(int flags = 0);
+};
+int C::x = 3;
+// moved with the implementation
+DECL *C::foo(int flags) { return NULL; }
+</pre></td><td bgcolor="#F0F0FF"><pre width="45%">
+struct C {
+  // comments are usually kept
+  static int x = 3;
+  // moved with the implementation
+ DECL *foo(int flags = 0) { return null; }
+};
+</pre></td></tr>
+</table>
+}}}
+
+Convert constructor and call super constructor
+{{{
+#!html
+<table style="border: 1px solid #ccc;margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<tr bgcolor="#C0C0C0"><th>C++</th><th>D</th></tr>
+<tr><td bgcolor="#FFF0F0"><pre width="45%">
+struct A : B {
+    A() : B(1) { }
+    A(int x) : B(x) { }
+};
+</pre></td><td bgcolor="#F0F0FF"><pre width="45%">
+class A : B {
+    this() { super(1); }
+    this(int x) { super(x); }
+};
+</pre></td></tr>
+</table>
+}}}
+
+Split declarations for variables with different types
+{{{
+#!html
+<table style="border: 1px solid #ccc;margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<tr bgcolor="#C0C0C0"><th>C++</th><th>D</th></tr>
+<tr><td bgcolor="#FFF0F0"><pre width="45%">
+int a = sizeof(void *);
+int x, *y = (int*)null;
+</pre></td><td bgcolor="#F0F0FF"><pre width="45%">
+int a = (void *).sizeof;
+int x;
+int *y = cast(int *)null;
+</pre></td></tr>
+</table>
+}}}
+
+
+Add enumerator type to constants of named enumerator values
+{{{
+#!html
+<table style="border: 1px solid #ccc;margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<tr bgcolor="#C0C0C0"><th>C++</th><th>D</th></tr>
+<tr><td bgcolor="#FFF0F0"><pre width="45%">
+typedef enum { e1, e2 } EX;
+enum ENUM { kEnum };
+int foo() {
+    Ident id = (op == kEnum) ? 0 : 1;
+}
+</pre></td><td bgcolor="#F0F0FF"><pre width="45%">
+ enum unnamed_1 { e1, e2 }alias unnamed_1 EX;
+enum ENUM { kEnum };
+int foo() {
+    Ident id = (op == ENUM.kEnum) ? 0 : 1;
+}
+</pre></td></tr>
+</table>
+}}}
+
+Simple template translations
+{{{
+#!html
+<table style="border: 1px solid #ccc;margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<tr bgcolor="#C0C0C0"><th>C++</th><th>D</th></tr>
+<tr><td bgcolor="#FFF0F0"><pre width="45%">
+template&lt;typename TYPE&gt;
+struct ArrayBase : Array { 
+    TYPE* data;
+};
+template&lt;typename S, class T&gt;
+double foo(S s, T t) { return s+t; }
+</pre></td><td bgcolor="#F0F0FF"><pre width="45%">
+class ArrayBase( TYPE) : Array { 
+    TYPE* data;
+};
+
+double foo( S, T)(S s, T t) { return s+t; }
+</pre></td></tr>
+</table>
+}}}
+
+Preprocessor macros are converted to enum, alias or templates
+{{{
+#!html
+<table style="border: 1px solid #ccc;margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<tr bgcolor="#C0C0C0"><th>C++</th><th>D</th></tr>
+<tr><td bgcolor="#FFF0F0"><pre width="45%">
+#define K1 1 // keep comment
+#define K2 (K1+K1)
+#define K3 K1
+#define SQR(n) (n)*(n)
+</pre></td><td bgcolor="#F0F0FF"><pre width="45%">
+enum K1 =  1; // keep comment
+enum K2 =  (K1+K1);
+alias K3 K1;
+ auto SQR( ARG1 )(ARG1 n) { return  n*n; }
+</pre></td></tr>
+</table>
+}}}
+
+Preprocessor conditionals are converted to static if or can be removed when specified in the "expansions" field
+{{{
+#!html
+<table style="border: 1px solid #ccc;margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<tr bgcolor="#C0C0C0"><th>C++</th><th>D</th></tr>
+<tr><td bgcolor="#FFF0F0"><pre width="45%">
+#define ABC 1
+  a = 1;
+#if ABC
+  b = 2;
+#endif
+  c = 3;
+</pre></td><td bgcolor="#F0F0FF"><pre width="45%">
+enum ABC = 1;
+  a = 1;
+static if(ABC) {
+  b = 2;
+}
+  c = 3;
+</pre></td></tr>
+</table>
+}}}
+
+
+It can deal with a number of complicated uses of preprocessor conditionals, but they can get much more difficult to read.
+{{{
+#!html
+<table style="border: 1px solid #ccc;margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<tr bgcolor="#C0C0C0"><th>C++</th><th>D</th></tr>
+<tr><td bgcolor="#FFF0F0"><pre width="45%">
+void foo(x) {
+  if (x)
+    c = 0;
+#if COND1 // comment
+  else if (a)
+#elif COND2
+  else if (b)
+#endif
+    c = 1;
+}
+</pre></td><td bgcolor="#F0F0FF"><pre width="45%">
+void foo(x) {
+  if (x)
+    c = 0;
+else if(true) static if(COND1) // comment
+  /*else*/ if (a)
+goto L_T4; else goto L_F4; else static if(COND2)
+  /*else*/ if (b)
+goto L_T4; else goto L_F4; else goto L_T4; else L_F4: if(0) L_T4:
+    c = 1;
+}
+</pre></td></tr>
+</table>
+}}}
+
+
+{{{
+#!html
+</div>
+}}}
+

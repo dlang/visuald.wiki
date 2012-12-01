@@ -1,0 +1,141 @@
+{{{
+#!html
+<div id="navigation" width="180" style="float: left">
+<div id="logo" align="center">
+<a href="/projects/visuald">
+<img src="/projects/visuald/browser/wiki/vd_logo.png?format=raw">
+</a>
+</div>
+
+<div id="navbar">
+<table width="160" cellspacing="0" style="border: 1px solid #ccc; padding: 0.5em; margin: 0 0 0em 0em;" bgcolor="#F0F0F0">
+<th bgcolor="#bbbbbb"><strong><center>Navigation</center></strong></th>
+<tr bgcolor="#F0F0F0"></tr>
+<tr><td><a href="/projects/visuald/wiki/VersionHistory" title="Latest changes">News</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Features" title="Visual D Features">Features</a></td></tr>
+<tr><td>Tour</td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/GlobalOptions" title="Global options">Global options</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectWizard" title="Project Wizard to create new projects">Project Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Editor" title="Language support in the editor">Editor</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Search" title="Search symbols and files">Search window</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/TokenReplace" title="Token Search and Replace">Token Replace</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/ProjectConfig" title="Setting up build settings">Project config</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Debugger" title="Debugger support">Debugging</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/CppConversion" title="C++ to D Conversion Wizard">C++ to D Wizard</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/Profiling" title="Profiler window">Profiling</a></td></tr>
+<tr><td>&nbsp;&nbsp;<a href="/projects/visuald/wiki/Tour/BrowseInfo" title="Browse information">Browse info</a></td></tr>
+<tr><td><a href="/projects/visuald/browser/downloads" title="All Visual D downloads">Downloads</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/Installation" title="Installation">Installation</a></td></tr>
+<tr><td><a href="/projects/visuald/wiki/KnownIssues" title="Installation">Known issues</a></td></tr>
+<tr><td><a href="/forums/viewforum.php?f=265" title="Forum">Forum</a></td></tr>
+<tr><td><a href="/projects/visuald/report/1" title="Active Tickets">Active Tickets</a></td></tr>
+<tr><td><b><a href="/projects/visuald/wiki/Build_from_source" title="Building from source">Building from source</a></b></td></tr>
+</table>
+</div>
+
+</div>
+
+<div id="content" style="margin-left: 15em">
+}}}
+
+= Building from Source =
+
+The latest sources of Visual D are available from the SVN repository at 
+http://svn.dsource.org/projects/visuald/trunk or from github at https://github.com/rainers/visuald.
+
+== Prerequisites ==
+
+You need the following tools to build Visual D:
+ - Visual Studio 2008/2010 (other version might also work, but I haven't tried a lot)
+ - [http://www.microsoft.com/downloads/details.aspx?displaylang=en&FamilyID=59ec6ec3-4273-48a3-ba25-dc925a45584d Visual Studio Integration SDK for VS2008] or [http://www.microsoft.com/downloads/en/details.aspx?FamilyID=47305cf4-2bea-43c0-91cd-1b853602dcc5 Visual Studio Integration SDK for VS2010]
+ - Windows SDK 6.0A (included in VS2008) or SDK 7.0A (included in VS2010) or SDK v7.1 (included in the Windows 7 SDK), other versions might also work.
+ - DMD 2.059 or newer
+ - coffimplib ([ftp://ftp.digitalmars.com/coffimplib.zip ftp])
+ - for installer: [http://nsis.sourceforge.net/Download NSIS]
+ - for debugging: [http://www.dsource.org/projects/cv2pdb cv2pdb]
+
+== Building Visual D ==
+
+The Visual D source code is usually updated to work with the latest release version of DMD (2.059 as of now), so you should use this release of the compiler when using the latest svn/git checkout.
+
+The standard build procedure for the release version is to execute 
+"nmake" in the trunk directory. '''Please check the variable settings at the top of the Makefile and adjust them to the installation directories on your system.'''
+
+If you want to start developing or debugging, you should execute
+"'''nmake sdk'''" at least once to build the necessary D translations from
+the Windows and Visual Studio SDK. Afterwards you can use Visual D itself with the solution visuald_vs9.sln or visuald_vs10.sln, respectively.
+
+=== Known issues ===
+ * building the parser library with stock DMD causes an "Out of memory" error. There are two options how to fix this:
+   * enable the LARGE_ADDRESS_AWARE bit inside dmd.exe with this simple tool: http://www.dsource.org/projects/visuald/browser/trunk/tools/largeadr.d (if you are running a 32-bit OS, you will also need to boot with the /3GB switch)
+   * build DMD with the Microsoft compiler instead of the Digital Mars compiler (This also has the benefit of an executable that compiles about twice as fast)
+ * building '''pkgcmd.cto''' from pkgcmd.ctc needs CTC.exe from the VS2008 VSI SDK. This program is no longer available in the 2010 VSI SDK. Therefore, a precompiled version of pkgcmd.cto is committed. If the build rule fails please make sure pkgcmd.cto  is newer than pkgcmd.ctc to skip this build step.
+
+ * A druntime patch is necessary for correct name demangling in the profiler window:
+  - [http://d.puremagic.com/issues/show_bug.cgi?id=4852 Issue 4852]: Support to suppress function signature in the profiler window
+ Compiling Visual D without this patch is still possible, the compiler will detect it and use compatibility code emitting messages to that respect.
+
+== Deployment ==
+
+You should debug the plugin within Visual Studio 2008/2010 using a different
+branch in the registry, so it does not interfere with your working
+environment.
+
+- VS2008: To create a configuration named "D"
+
+  - As administrator, execute from the command line:
+
+    <path-to-visual-studio-sdk>\!VisualStudioIntegration\Tools\Bin\VSRegEx.exe getorig 9.0 D
+
+  - and register the compiled debug plugin with 
+
+    trunk\nsis\register.bat. 
+
+  - The IDE can then be started with the new settings branch via
+    
+    devenv /RootSuffix D
+
+- VS2010: The mechanism has dramatically changed with VS2010, as the non-standard registry settings are rebuilt on every start of Visual Studio. 
+
+  - Put the files from trunk\nsis\extensions into the folder $(APPDATA)\Local\Microsoft\!VisualStudio\10.0D\Extensions\VisualD
+  - in visuald.pkgdef, replace the path "M:\\s\\d\\visuald\\trunk\\bin\\debug\\visuald.dll" with your debug build output path.
+  - Start the IDE with the new settings branch via
+
+    devenv /RootSuffix D
+  - Visual D will now be shown in the Extension Manager where it has to be enabled.
+
+Good luck!
+
+
+== Building earlier versions of Visual D ==
+
+Earlier versions of Visual D were built with DMD 2.051 or earlier. Unfortunately, there are some patches necessary to DMD and the D runtime library for compilation. 
+
+The full patch to the DMD release 2.049 can be found in the [source:patches] directory of the svn tree. 
+The [http://ftp.digitalmars.com/dmc.zip dmc compiler] is needed to compile dmd and the library.
+
+ * Copy the files buildall.bat, patchd.d and dmd_2_049.patch into the unmodified src directory of the dmd-installation. 
+ * Check the path settings at the top of buildall.bat. Especially check the DMCPATH that must point to the bin directory of the dmc installation.
+ * Running buildall.bat patches dmd, builds the compiler and the runtime library and copies everything into the proper installation directories.
+ * The patch file will be renamed to *.applied, so it won't be applied again. You can execute buildall.bat to build dmd and the library again.
+
+=== Patches ===
+Just for reference, here are some (but not all) of the changes contained in the patch:
+
+ * [http://d.puremagic.com/issues/show_bug.cgi?id=4069 Issue 4069] std.xml.Document.pretty saves empty elements with spaces and line breaks
+ * [http://d.puremagic.com/issues/show_bug.cgi?id=4092 Issue 4092] broken memory management for COM objects derived from IUnknown
+
+Fixed in DMD 2.047:
+ * [http://d.puremagic.com/issues/show_bug.cgi?id=3200 Issue 3200] std.xml doesn't follow spec for Tag.text
+
+Fixed in DMD 2.046:
+ * [http://d.puremagic.com/issues/show_bug.cgi?id=4015 Issue 4015] forward reference in alias causes error
+
+Fixed in DMD 2.044:
+ * [http://d.puremagic.com/issues/show_bug.cgi?id=3415 Issue 3415] broken JSON output  
+ * [http://d.puremagic.com/issues/show_bug.cgi?id=4089 Issue 4089] crash when creating JSON output for incomplete struct 
+
+{{{
+#!html
+</div>
+}}}
