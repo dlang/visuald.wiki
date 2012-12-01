@@ -43,11 +43,11 @@
 
 DMD comes with an option to instrument an executable for profiling its execution. You can enable it on the project configuration page "Code Generation".
 
-[[Image(source:wiki/prop_codegen.png)]]
+[[/prop_codegen.png]]
 
 Running the executable will create a file named trace.log in the current working directory. Opening the profiler window from the Visual D menu allows browsing the info in this file conveniently. You must specify the full path to the trace.log in the edit field at the top of the window.
 
-[[Image(source:wiki/profiler.png)]]
+[[/profiler.png]]
 
 The toolbar at the top is used to
  - enable/disable alternate color display for the rows

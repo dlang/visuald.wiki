@@ -44,7 +44,7 @@
 Thanks to [http://www.dsource.org/projects/cv2pdb cv2pdb], debugging in Visual Studio integrates well.
 Here is an example debugging session
 
-[[Image(source:wiki/debug.png, 90%)]]
+[[/debug.png]]
 
 Using cv2pdb has a few quirks, like displaying '@' instead of '.'. This is happening because the C++ debugger that comes with Visual Studio is used.
 
@@ -61,7 +61,7 @@ As of version 0.3.16 Visual D comes with the option to install the [http://www.d
 
 To enable debugging with the Mago debugger select it on the project conifguration page "Debugging". This will also disable cv2pdb conversion as Mago directly operates on the debug info emitted by DMD.
 
-[[Image(source:wiki/prop_debug.png)]]
+[[/prop_debug.png]]
 
 Please note that Mago is under development and might lack a few features that you find in the native debugger.
 
@@ -69,7 +69,7 @@ Please note that Mago is under development and might lack a few features that yo
 
 Mago displays exceptions thrown by the debuggee in the output window. You can also stop execution by enabling the respective box in the Debug->Exception dialog. Due to a bug, you currently cannot simply enable the "D Exceptions" entry, but must select the specific exceptions while keeping the "D Exceptions" entry unchecked. So, the dialog should look something like this:
 
-[[Image(source:wiki/d_exceptions.png)]]
+[[/d_exceptions.png]]
 
 
 {{{

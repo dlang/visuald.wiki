@@ -43,7 +43,7 @@
 
 When starting Visual Studio for the first time after installation of Visual D, you might want to check the global settings that can be reached from the Menu Tools -> Options -> Projects:
 
-[[Image(source:wiki/toolopt_project.png)]]
+[[/toolopt_project.png]]
 
  - DMD Install path: The path to DMD you entered within the installer.
  - Executable paths: Directories to be added to the PATH environment variable before executing build commands.

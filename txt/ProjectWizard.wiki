@@ -43,7 +43,7 @@
 
 To create a new Project, navigate to the menu File -> New -> Project and select the "D" entry in the "Other Languages" branch. There are 4 predefined templates to select from.
 
-[[Image(source:wiki/newproject.png)]]
+[[/newproject.png]]
 
 
 {{{

@@ -54,7 +54,7 @@ The conversion consists of a number of steps:
 
 You can invoke the C++ conversion wizard from the Visual D menu.
 
-[[Image(source:wiki/cppwizard.png)]]
+[[/cppwizard.png]]
 
 Options:
   - Convert: Input files/Current document/Current selection. When selecting "Input files", a whole source code base can be converted, writing files to the output directory. Otherwise, the text in the editor is replaced. If you have not changed the text and selection after the last conversion, redoing the conversion will use the initial code to better allow tweaking options.

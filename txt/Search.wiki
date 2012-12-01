@@ -43,7 +43,7 @@
 
 The search window helps you finding files in larger projects or symbol definitions. The window can be opened through the Visual D menu. It is more convenient to assign keyboard shortcuts to the commands "VisualD.!SearchFile" and  "VisualD.!SearchSymbol".
 
-[[Image(source:wiki/visuald_menu.png)]]
+[[/visuald_menu.png]]
 
 The Visual D Search window operates in two modes, switchable by the first two icons of its toolbar:
 
@@ -51,13 +51,13 @@ The Visual D Search window operates in two modes, switchable by the first two ic
 
 In this mode all files in the Visual Studio solution are searched for the words given in the edit field.
 
-[[Image(source:wiki/searchfile.png)]]
+[[/searchfile.png]]
 
 == Search Symbol ==
 
 This mode searches the symbols found in generated JSON files for the words given in the edit field.
 
-[[Image(source:wiki/searchsymbol.png)]]
+[[/searchsymbol.png]]
 
 
 {{{
