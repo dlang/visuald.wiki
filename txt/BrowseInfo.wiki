@@ -57,7 +57,7 @@ The files will be written to the first directory of the JSON paths specified on 
 
 The browse information read from the JSON files can now be browsed by the Visual Studio Object Browser and Class View.
 
-[[objectbrowser.PNG]]
+[[/objectbrowser.PNG]]
 
 {{{
 #!html
